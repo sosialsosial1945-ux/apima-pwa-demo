@@ -98,8 +98,8 @@
           </div>
           <div class="rk-sat">
             <div class="rk-sat-tiles">
-              <div class="adm-tile"><span class="adm-tile-label">S-01 Ahmad · Blok A–C</span><span class="adm-tile-val" id="rk-s1">118 lapak</span></div>
-              <div class="adm-tile"><span class="adm-tile-label">S-02 Dedi · Blok D–F</span><span class="adm-tile-val" id="rk-s2">94 lapak</span></div>
+              <div class="adm-tile"><span class="adm-tile-label" style="white-space:normal;line-height:1.35">S-01 Muhammad Abdurrahman Syahputra · Blok A–C</span><span class="adm-tile-val" id="rk-s1">118 lapak</span></div>
+              <div class="adm-tile"><span class="adm-tile-label" style="white-space:normal;line-height:1.35">S-02 Dewi Kartika Sari Ningrum · Blok D–F</span><span class="adm-tile-val" id="rk-s2">94 lapak</span></div>
             </div>
             <div class="adm-ring" id="rk-ring"></div>
           </div>
@@ -314,15 +314,24 @@
       'Cakupan ' + tot + ' dari 512 lapak dicek', 140);
   }
 
+  function txStatusBadge(status, label) {
+    if (status === 'lunas') {
+      return '<span class="apima-status-badge is-success" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>' + A.esc(label) + '</span>';
+    }
+    if (status === 'gagal') {
+      return '<span class="apima-status-badge is-danger" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' + A.esc(label) + '</span>';
+    }
+    return '<span class="apima-status-badge is-warning" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + A.esc(label) + '</span>';
+  }
+
   function renderLog() {
     var rows = A.getAllTx({ todayOnly: true }).slice(0, 6);
     var list = document.getElementById('rk-log');
     list.innerHTML = rows.map(function (t, i) {
-      var tail = t.status === 'lunas' ? '' : ' · <span class="st-' + t.status + '">' + A.esc(t.label) + '</span>';
       return '<li><button type="button" class="adm-log-btn" data-log="' + i + '">' +
         '<span class="adm-log-ico is-' + t.status + '">' + A.icon('qr', 16) + '</span>' +
-        '<span class="adm-person"><span class="adm-log-main">' + A.esc(t.amount) + ', ' + A.esc(t.name) + (t.live ? '<span class="st-live">Baru</span>' : '') + '</span>' +
-        '<span class="adm-log-sub">' + A.esc(t.blok + ' · ' + t.nights + ' · ' + t.time) + tail + '</span></span>' +
+        '<span class="adm-person" style="min-width:0;flex:1"><span class="adm-log-main" style="white-space:normal;overflow-wrap:break-word">' + A.esc(t.amount) + ', ' + A.esc(t.name) + (t.live ? '<span class="st-live">Baru</span>' : '') + '</span>' +
+        '<span class="adm-log-sub" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span>' + A.esc(t.blok + ' · ' + t.nights + ' · ' + t.time) + '</span>' + txStatusBadge(t.status, t.label) + '</span></span>' +
         '<span class="sr-only">Status ' + A.esc(t.label) + '. Buka detail bukti.</span>' +
       '</button></li>';
     }).join('');

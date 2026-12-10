@@ -31,7 +31,7 @@
     </span>
     <div class="ag-header-text">
       <h1 class="sr-only" id="qr-page-title">QR Saya</h1>
-      <p class="v5-app-title" id="qr-member-name">Budi Santoso</p>
+      <p class="v5-app-title" id="qr-member-name">Muhammad Abdurrahman Syahputra</p>
       <span class="v5-app-meta" id="qr-member-meta">Blok C-14 · ID 0123 · Sab, 14 Nov</span>
     </div>
     <div class="v5-app-actions">
@@ -50,11 +50,11 @@
     <section class="v5-card ag-card" aria-label="Kartu QR identitas anggota APIMA">
       <div class="ag-row-between" style="padding-bottom:16px;border-bottom:1px solid var(--apima-line)">
         <h2 class="ag-strong" style="margin:0;font-size:15px;font-family:var(--apima-font);letter-spacing:0">QR Identitas Pedagang</h2>
-        <span class="ag-status" id="qr-status">Belum Lapor</span>
+        <span class="apima-status-badge is-warning" id="qr-status" role="status">Belum Lapor</span>
       </div>
 
       <div class="ag-qr-box" id="qr-id-stage" data-qr-payload="">
-        <span class="ag-qr-box-title" id="qr-member-sub">Budi Santoso · Blok C-14</span>
+        <span class="ag-qr-box-title" id="qr-member-sub" style="text-align:center;overflow-wrap:break-word;white-space:normal">Muhammad Abdurrahman Syahputra · Blok C-14</span>
         <span class="ag-qr-tile lg">
           <canvas id="qr-id-canvas" width="220" height="220" role="img" aria-label="Kode QR identitas anggota APIMA yang berganti setiap 45 detik"></canvas>
         </span>
@@ -100,8 +100,10 @@
 <script>
 (function () {
   'use strict';
-  var STATUS_CLASS = { sudah_bayar: 'st-success', belum_lapor: 'st-success', belum_bayar: 'st-warning' };
+  var STATUS_BADGE = { sudah_bayar: 'is-success', belum_lapor: 'is-success', belum_bayar: 'is-danger' };
   var STATUS_LABEL = { sudah_bayar: 'Lunas · Sudah Lapor', belum_lapor: 'Lunas · Belum Lapor', belum_bayar: 'Belum Bayar' };
+  var ICO_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+  var ICO_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var started = false;
 
   /* Tautan penjaga yang tidak berlaku: QR tidak digambar sama sekali */
@@ -111,8 +113,8 @@
     document.getElementById('qr-member-name').textContent = 'QR Identitas Lapak';
     document.getElementById('qr-member-meta').textContent = revoked ? 'Tautan sudah dinonaktifkan' : 'Tautan tidak dikenali';
     var statusEl = document.getElementById('qr-status');
-    statusEl.textContent = 'Tidak berlaku';
-    statusEl.className = 'ag-status st-danger';
+    statusEl.innerHTML = ICO_X + 'Tidak berlaku';
+    statusEl.className = 'apima-status-badge is-danger';
     document.getElementById('qr-id-stage').hidden = true;
     document.getElementById('qr-member-footer').hidden = true;
     document.getElementById('qr-logout').hidden = true;
@@ -161,8 +163,10 @@
       document.getElementById('qr-member-meta').textContent = member.blok + ' · ID ' + member.id + ' · ' + store.formatDateInfo(st.dayOffset).short;
       document.getElementById('qr-member-sub').textContent = member.name + ' · ' + member.blok;
       var statusEl = document.getElementById('qr-status');
-      statusEl.textContent = STATUS_LABEL[member.tonightStatus] || 'Belum Bayar';
-      statusEl.className = 'ag-status ' + (STATUS_CLASS[member.tonightStatus] || 'st-danger');
+      var badgeCls = STATUS_BADGE[member.tonightStatus] || 'is-danger';
+      var badgeIcon = badgeCls === 'is-success' ? ICO_CHECK : ICO_X;
+      statusEl.innerHTML = badgeIcon + (STATUS_LABEL[member.tonightStatus] || 'Belum Bayar');
+      statusEl.className = 'apima-status-badge ' + badgeCls;
       document.getElementById('qr-share-label').textContent = 'Bagikan QR ke Penjaga (' + penjagaName + ')';
       document.getElementById('sheet-cabut-text').textContent = penjagaName + ' tidak lagi tercatat sebagai penjaga lapak Anda. Tautan yang sudah terkirim masih bisa dibuka di HP-nya.';
       if (revokeBtn) revokeBtn.hidden = !(pj.has && member.penjagaActive);

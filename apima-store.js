@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'apima-proto-state-v3'; /* v3: alur awal belum bayar -> buka lapak -> bayar -> sedang jualan */
+  var STORAGE_KEY = 'apima-proto-state-v4'; /* v4: nama panjang realistis & status badge */
   var TARIFF = 3000;
   var DAY_NAMES = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
   var MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -104,8 +104,8 @@
     var members = [
       {
         id: '0123',
-        name: 'Budi Santoso',
-        initials: 'BS',
+        name: 'Muhammad Abdurrahman Syahputra',
+        initials: 'MA',
         blok: 'Blok C-14',
         penjaga: 'Rahmat',
         penjagaPhone: '6281298765432',
@@ -116,8 +116,8 @@
       },
       {
         id: '0456',
-        name: 'Siti Aminah',
-        initials: 'SA',
+        name: 'Siti Nurhaliza Rahmawati Putri',
+        initials: 'SN',
         blok: 'Blok B-09',
         penjaga: 'Jaga sendiri',
         penjagaPhone: '',
@@ -130,8 +130,8 @@
       },
       {
         id: '0311',
-        name: 'Dewi Lestari',
-        initials: 'DL',
+        name: 'Dewi Kartika Sari Ningrum',
+        initials: 'DK',
         blok: 'Blok B-08',
         penjaga: 'Tono (adik)',
         penjagaPhone: '6281311223344',
@@ -144,7 +144,7 @@
       },
       {
         id: '0078',
-        name: 'Rahmat Hidayat',
+        name: 'Rahmat Hidayatullah Kusuma',
         initials: 'RH',
         blok: 'Blok B-03',
         penjaga: 'Jaga sendiri',
@@ -158,7 +158,7 @@
       },
       {
         id: '0592',
-        name: 'Agus Salim',
+        name: 'Agus Salim Pranoto Wijaya',
         initials: 'AS',
         blok: 'Blok D-02',
         penjaga: 'Hendri',
@@ -170,7 +170,7 @@
       },
       {
         id: '0014',
-        name: 'H. Slamet Raharjo',
+        name: 'H. Slamet Raharjo Kusumo',
         initials: 'SR',
         blok: 'Blok A-02',
         penjaga: 'Darto',
@@ -184,7 +184,7 @@
       },
       {
         id: '0640',
-        name: 'Nurmala Sari',
+        name: 'Nurmala Sari Puspitasari',
         initials: 'NS',
         blok: 'Blok A-11',
         penjaga: 'Sari (istri)',
@@ -202,7 +202,7 @@
       {
         id: 'f-1',
         temuan: 'Jualan tanpa bayar',
-        anggota: 'Siti Aminah (0456)',
+        anggota: 'Siti Nurhaliza Rahmawati Putri (0456)',
         memberId: '0456',
         satgas: 'Satgas A',
         satgasCode: 'S-01',
@@ -214,7 +214,7 @@
       {
         id: 'f-2',
         temuan: 'QR ganda',
-        anggota: 'Rahmat Hidayat (0078)',
+        anggota: 'Rahmat Hidayatullah Kusuma (0078)',
         memberId: '0078',
         satgas: 'Satgas B',
         satgasCode: 'S-02',
@@ -232,7 +232,7 @@
         satgasCode: 'S-01',
         jam: '22:55 WIB',
         lokasi: 'Lorong Utara Blok D',
-        tone: 'neutral',
+        tone: 'danger',
         reviewed: false
       }
     ];

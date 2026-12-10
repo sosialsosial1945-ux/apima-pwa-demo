@@ -127,6 +127,16 @@
     document.getElementById('rw-title').textContent = 'Transaksi terbaru (' + A.dateFull() + ')';
   }
 
+  function statusBadge(status, label) {
+    if (status === 'lunas' || status === 'success') {
+      return '<span class="apima-status-badge is-success" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>' + A.esc(label) + '</span>';
+    }
+    if (status === 'gagal' || status === 'danger') {
+      return '<span class="apima-status-badge is-danger" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' + A.esc(label) + '</span>';
+    }
+    return '<span class="apima-status-badge is-warning" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + A.esc(label) + '</span>';
+  }
+
   function renderTable() {
     var q = (document.getElementById('rw-search').value || '').trim().toLowerCase();
     rowsCache = A.getAllTx().filter(function (t) {
@@ -140,10 +150,10 @@
     document.getElementById('rw-tbody').innerHTML = rowsCache.map(function (t, i) {
       return '<tr>' +
         '<td class="mono">' + A.esc(whenText(t)) + '</td>' +
-        '<td><div class="adm-person"><span class="adm-person-name">' + A.esc(t.name) + (t.live ? '<span class="st-live">Baru</span>' : '') + '</span><span class="adm-person-sub mono">ID ' + A.esc(t.id) + ' · ' + A.esc(t.blok) + '</span></div></td>' +
+        '<td><div class="adm-person"><span class="adm-person-name" style="white-space:normal;overflow-wrap:break-word">' + A.esc(t.name) + (t.live ? '<span class="st-live">Baru</span>' : '') + '</span><span class="adm-person-sub mono">ID ' + A.esc(t.id) + ' · ' + A.esc(t.blok) + '</span></div></td>' +
         '<td>' + A.esc(t.nights) + ' · <span class="mono">' + A.esc(t.ref) + '</span></td>' +
         '<td class="num strong">' + A.esc(t.amount) + '</td>' +
-        '<td><span class="st-' + t.status + '">' + A.esc(t.label) + '</span></td>' +
+        '<td>' + statusBadge(t.status, t.label) + '</td>' +
         '<td class="end"><button type="button" class="adm-link" data-tx="' + i + '" aria-label="Detail bukti ' + A.esc(t.name) + ' ' + A.esc(t.ref) + '">Detail Bukti</button></td>' +
       '</tr>';
     }).join('');
@@ -153,29 +163,37 @@
   }
 
   function renderFindings() {
-    var list = A.openFindings();
-    document.getElementById('rw-find-count').textContent = list.length + ' perlu ditinjau';
-    document.getElementById('rw-finds-empty').hidden = list.length > 0;
+    var all = A.allFindings ? A.allFindings() : A.openFindings();
+    var openCount = all.filter(function (f) { return !f.reviewed; }).length;
+    var doneCount = all.length - openCount;
+    document.getElementById('rw-find-count').textContent = doneCount > 0
+      ? (openCount + ' perlu ditinjau · ' + doneCount + ' selesai')
+      : (openCount + ' perlu ditinjau');
+    document.getElementById('rw-finds-empty').hidden = all.length > 0;
     var host = document.getElementById('rw-finds');
-    host.hidden = list.length === 0;
-    host.innerHTML = list.map(function (f) {
+    host.hidden = all.length === 0;
+    host.innerHTML = all.map(function (f) {
       var who = A.parseAnggota(f.anggota);
       var blok = String(f.lokasi || '').split(',')[0];
       var name = who.id ? who.name : 'Pedagang tidak terdaftar';
-      var toneCls = f.tone === 'danger' ? 'st-bad' : (f.tone === 'warning' ? 'st-warn' : '');
-      return '<article class="adm-find" aria-label="Temuan ' + A.esc(f.temuan) + ', ' + A.esc(name) + '">' +
-        '<h3 class="adm-find-name">' + A.esc(name) + '</h3>' +
+      var toneType = f.tone === 'danger' ? 'danger' : (f.tone === 'warning' ? 'warning' : 'danger');
+      var actionHtml = f.reviewed
+        ? statusBadge('success', 'Selesai')
+        : '<button type="button" class="adm-btn adm-btn-primary adm-btn-block" data-done="' + A.esc(f.id) + '" data-name="' + A.esc(name) + '">Tandai Selesai</button>';
+      return '<article class="adm-find' + (f.reviewed ? ' is-done' : '') + '" aria-label="Temuan ' + A.esc(f.temuan) + ', ' + A.esc(name) + '">' +
+        '<h3 class="adm-find-name" style="white-space:normal;overflow-wrap:break-word">' + A.esc(name) + '</h3>' +
         '<span class="adm-find-meta mono">' + A.esc(blok) + (who.id ? ' · ID ' + A.esc(who.id) : '') + '</span>' +
-        '<span class="adm-find-meta">' + A.esc((f.satgasCode || 'S-01') + ' · ' + A.satgasName(f.satgasCode) + ' · ' + f.jam) + '</span>' +
-        '<span class="adm-find-type ' + toneCls + '">' + A.esc(f.temuan) + '</span>' +
+        '<span class="adm-find-meta" style="white-space:normal">' + A.esc((f.satgasCode || 'S-01') + ' · ' + A.satgasName(f.satgasCode) + ' · ' + f.jam) + '</span>' +
+        statusBadge(toneType, f.temuan) +
         '<p class="adm-find-desc">' + A.esc(A.findingDesc(f)) + '</p>' +
-        '<button type="button" class="adm-btn adm-btn-primary adm-btn-block" data-done="' + A.esc(f.id) + '">Tandai Selesai</button>' +
+        actionHtml +
       '</article>';
     }).join('');
     host.querySelectorAll('[data-done]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        var whoName = btn.getAttribute('data-name') || 'temuan';
         if (window.APIMA_STORE) window.APIMA_STORE.markFindingReviewed(btn.getAttribute('data-done'));
-        A.toast('Temuan ditandai selesai ditinjau.');
+        A.toast('Temuan ' + whoName + ' ditandai selesai.');
         renderFindings();
         var next = document.querySelector('#rw-finds [data-done]');
         (next || document.getElementById('rw-find-title')).focus();
