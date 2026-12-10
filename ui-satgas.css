@@ -1454,12 +1454,12 @@
 
 /* Tombol "Mode uji" (dari apima-store.js): di atas navigasi bawah, tetapi di bawah sheet (.sheet-backdrop z-index 40) */
 body:has(.v5-nav) #apima-test-fab {
-  bottom: 80px !important;
+  bottom: calc(var(--nav-clearance) - 8px) !important;
   z-index: 35 !important;
 }
 
 body:has(.v5-nav) #apima-test-panel {
-  bottom: 128px !important;
+  bottom: calc(var(--nav-clearance) + 40px) !important;
   z-index: 35 !important;
 }
 

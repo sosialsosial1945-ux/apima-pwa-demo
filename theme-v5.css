@@ -350,3 +350,53 @@ body.adm-body, body:not(:has(.screen)) { padding-top: var(--safe-top); }
     flex-shrink: 0;
   }
 }
+
+/* =====================================================================
+   Layout mobile: safe area, area konten scroll, bottom nav tetap (10 Des 2026)
+   Satu-satunya tempat ukuran nav, tonjolan tombol QR, dan inset aman.
+   Hanya layout: tidak mengubah ukuran font, gambar, atau tombol.
+   ===================================================================== */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --nav-h: 64px;            /* tinggi bottom nav tanpa inset bawah */
+  --qr-bump: 24px;          /* tonjolan tombol QR/Scan di atas nav */
+  --content-end-gap: 16px;  /* jarak napas elemen terakhir di atas tombol QR */
+  --nav-clearance: calc(var(--nav-h) + var(--qr-bump) + var(--safe-bottom));
+}
+
+/* Kerangka: kolom flex setinggi layar; header diam, hanya .screen-scroll yang scroll */
+.screen { display: flex; flex-direction: column; min-height: 0; }
+.screen > .screen-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
+
+/* Bottom nav: keluar dari alur, menempel di bawah, ikut menghitung home indicator */
+.v5-nav {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 30;
+  height: calc(var(--nav-h) + var(--safe-bottom)); box-sizing: border-box;
+}
+.v5-nav-fab { margin-top: calc(-1 * var(--qr-bump)); }
+@media (max-width: 430px) {
+  .v5-nav { position: fixed; }
+}
+
+/* Ruang bawah konten = nav + tonjolan QR + inset bawah, supaya elemen terakhir bisa di-scroll sampai terlihat penuh */
+.screen:has(> .v5-nav) > .screen-scroll {
+  padding-bottom: calc(var(--nav-clearance) + var(--content-end-gap));
+  scroll-padding-bottom: calc(var(--nav-clearance) + var(--content-end-gap));
+}
+/* Layar tanpa bottom nav (login, aktivasi, penjaga): footer/konten berhenti di atas home indicator */
+.screen:not(:has(> .v5-nav)) { padding-bottom: var(--safe-bottom); }
+
+/* Layar pendek (keyboard terbuka): seluruh layar scroll, ruang nav tetap dijaga */
+@media (max-height: 620px) {
+  .screen:has(> .v5-nav) > .screen-scroll { padding-bottom: calc(var(--nav-clearance) + var(--content-end-gap)); }
+}
+
+/* Elemen melayang yang diposisikan relatif terhadap nav */
+.screen:has(> .v5-nav) .toast { bottom: calc(var(--nav-clearance) + 12px); }
+
+/* Admin & halaman tanpa .screen: konten terakhir di atas home indicator; laci tidak masuk notch */
+body.adm-body, body:not(:has(.screen)) { padding-bottom: var(--safe-bottom); }
+@media (max-width: 1023.98px) {
+  .adm-side { top: calc(12px + var(--safe-top)); bottom: calc(12px + var(--safe-bottom)); }
+}

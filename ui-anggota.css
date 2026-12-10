@@ -385,9 +385,9 @@ button.ag-list-amt:hover { text-decoration: underline; }
 
 /* ---------- Toast & panel uji di atas nav bawah ---------- */
 .screen .toast { left: auto; right: 16px; max-width: calc(100% - 32px); bottom: 88px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18); line-height: 1.4; }
-.screen:has(.v5-nav) .toast { bottom: 100px; }
-body:has(.v5-nav) .test-mode-fab { bottom: calc(100px + env(safe-area-inset-bottom)) !important; }
-body:has(.v5-nav) .test-mode-panel { bottom: calc(152px + env(safe-area-inset-bottom)) !important; }
+.screen:has(.v5-nav) .toast { bottom: calc(var(--nav-clearance) + 12px); }
+body:has(.v5-nav) .test-mode-fab { bottom: calc(var(--nav-clearance) + 12px) !important; }
+body:has(.v5-nav) .test-mode-panel { bottom: calc(var(--nav-clearance) + 64px) !important; }
 
 /* ---------- Penyesuaian ---------- */
 /* Warna status menang atas warna nilai baris bawaan */
