@@ -6,23 +6,23 @@
 
 :root {
   --ag-ink: #1E3A5F;                 /* judul & label formulir (terang) */
-  --ag-tonal-bg: #1E3A5F;            /* tombol navy (terang = warna utama) */
-  --ag-tonal-hover: #19324F;
-  --ag-progress-fill: #0E8F9B;
+  --ag-tonal-bg: #166534;            /* tombol aksi utama hijau gelap */
+  --ag-tonal-hover: #14532D;
+  --ag-progress-fill: #166534;
   --ag-progress-track: #DCE4EC;
-  --ag-chip-bg: #E6F2F4;
+  --ag-chip-bg: #E8F5EC;
   --ag-tagline: var(--apima-text-secondary);
   --ag-on-solid: #FFFFFF;            /* teks di atas tombol berwarna penuh & badan QR */
-  --ag-danger-hover: #BE123C;
+  --ag-danger-hover: #991B1B;
   --ag-inset: var(--apima-bg-raised); /* kotak di dalam kartu */
   --ag-line-card: var(--apima-line);
   --ag-line-input: var(--apima-line-strong);
 }
 :root[data-theme="dark"] {
   --ag-ink: #F8FAFC;
-  --ag-tonal-bg: #16294A;
-  --ag-tonal-hover: #1B3259;
-  --ag-progress-fill: #1597A4;
+  --ag-tonal-bg: #15803D;
+  --ag-tonal-hover: #166534;
+  --ag-progress-fill: #22C55E;
   --ag-progress-track: #22324D;
   --ag-chip-bg: #1A2A44;
   --ag-tagline: #8FD8E0;
@@ -68,9 +68,10 @@
 .ag-btn-stack { display: flex; flex-direction: column; gap: 10px; }
 
 /* ---------- Header anggota (logo + nama) ---------- */
-.ag-header { min-height: 56px; padding: 8px 8px 8px 16px; gap: 12px; }
+.ag-header { min-height: 56px; padding: 8px 8px 8px 16px; gap: 12px; align-items: flex-start; }
+.ag-header .v5-app-title { white-space: normal; overflow-wrap: break-word; line-height: 1.25; }
 .ag-header .v5-app-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ag-header-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ag-header-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
 .ag-header .v5-app-actions { gap: 0; }
 .ag-header .v5-icon-btn { width: 44px; height: 44px; border-radius: 12px; }
 .ag-header .v5-icon-btn svg { width: 22px; height: 22px; }
@@ -384,9 +385,9 @@ button.ag-list-amt:hover { text-decoration: underline; }
 
 /* ---------- Toast & panel uji di atas nav bawah ---------- */
 .screen .toast { left: auto; right: 16px; max-width: calc(100% - 32px); bottom: 88px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18); line-height: 1.4; }
-.screen:has(.v5-nav) .toast { bottom: 100px; }
-body:has(.v5-nav) .test-mode-fab { bottom: calc(100px + env(safe-area-inset-bottom)) !important; }
-body:has(.v5-nav) .test-mode-panel { bottom: calc(152px + env(safe-area-inset-bottom)) !important; }
+.screen:has(.v5-nav) .toast { bottom: calc(var(--nav-clearance) + 12px); }
+body:has(.v5-nav) .test-mode-fab { bottom: calc(var(--nav-clearance) + 12px) !important; }
+body:has(.v5-nav) .test-mode-panel { bottom: calc(var(--nav-clearance) + 64px) !important; }
 
 /* ---------- Penyesuaian ---------- */
 /* Warna status menang atas warna nilai baris bawaan */

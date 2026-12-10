@@ -30,7 +30,7 @@
     </span>
     <div class="ag-header-text">
       <h1 class="sr-only">Beranda APIMA</h1>
-      <p class="v5-app-title" data-ag-name>Budi Santoso</p>
+      <p class="v5-app-title" data-ag-name>Muhammad Abdurrahman Syahputra</p>
       <span class="v5-app-meta" data-ag-meta>Blok C-14 · ID 0123 · Sab, 14 Nov</span>
     </div>
     <div class="v5-app-actions">
@@ -94,12 +94,19 @@
     return '<li><div class="ag-list-main"><span class="ag-list-date">' + date + '</span><span class="ag-list-sub">' + sub + '</span></div>' + right + '</li>';
   }
 
+  function statusBadgeHtml(label, cls) {
+    var badgeCls = cls === 'st-success' ? 'is-success' : (cls === 'st-danger' ? 'is-danger' : 'is-warning');
+    var ico = badgeCls === 'is-success'
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
+      : (badgeCls === 'is-danger'
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>');
+    return '<span class="apima-status-badge ' + badgeCls + '" role="status">' + ico + label + '</span>';
+  }
+
   function heroCard(o) {
     return '<section class="v5-card ag-card' + (o.tone ? ' ag-card-' + o.tone : '') + '" aria-label="Status malam ini">' +
-      /* Tanpa judul: label status jadi judul kartu, sedikit lebih besar */
-      '<div class="ag-hero-top">' + (o.title
-        ? '<span class="ag-status ' + o.statusClass + '">' + o.status + '</span>'
-        : '<h2 class="ag-status ag-status-lg ' + o.statusClass + '">' + o.status + '</h2>') +
+      '<div class="ag-hero-top">' + statusBadgeHtml(o.status, o.statusClass) +
         '<span class="ag-rate mono">' + o.right + '</span></div>' +
       '<div class="ag-hero-body">' +
         '<img src="illustrations/' + o.illus + '" width="360" height="' + o.illusH + '" alt="">' +

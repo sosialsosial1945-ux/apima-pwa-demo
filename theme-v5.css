@@ -32,26 +32,26 @@
   --apima-line-soft: #EDF1F5;
   --apima-line-strong: #CBD5E1;
 
-  --apima-primary: #1E3A5F;            /* navy: tombol utama mode terang */
-  --apima-primary-hover: #19324F;
-  --apima-primary-pressed: #142941;
-  --apima-primary-tint: #EAF3F5;
-  --apima-primary-ring: #1E3A5F;
+  --apima-primary: #166534;            /* hijau gelap: tombol aksi utama (kontras putih 7.13:1) */
+  --apima-primary-hover: #14532D;
+  --apima-primary-pressed: #0F3F22;
+  --apima-primary-tint: #E8F5EC;
+  --apima-primary-ring: #166534;
   --apima-on-primary: #FFFFFF;
-  --apima-accent-text: #0E7C86;        /* teal: tautan dan label aktif */
-  --apima-focus: #0E7C86;
+  --apima-accent-text: #166534;        /* tautan dan label aktif */
+  --apima-focus: #166534;
 
-  --apima-success: #047857;
+  --apima-success: #15803D;
   --apima-warning: #B45309;
-  --apima-danger:  #BE123C;
-  --apima-success-tint: #ECFDF5;
-  --apima-warning-tint: #FEF9E7;
-  --apima-danger-tint:  #FFF1F3;
+  --apima-danger:  #B91C1C;
+  --apima-success-tint: #E8F5EC;
+  --apima-warning-tint: #FEF3E2;
+  --apima-danger-tint:  #FDECEC;
   --apima-border-success: #A7F3D0;
   --apima-border-warning: #FDE68A;
-  --apima-border-danger:  #FECDD3;
+  --apima-border-danger:  #FECACA;
   --apima-on-danger: #FFFFFF;
-  --apima-danger-solid: #E11D48;
+  --apima-danger-solid: #B91C1C;
 
   --v5-canvas: linear-gradient(180deg, #E8F2F5 0%, #F4F7FA 320px);
   --v5-card-radius: 20px;
@@ -80,14 +80,14 @@
   --apima-line-soft: #18233A;
   --apima-line-strong: #334155;
 
-  --apima-primary: #117D88;            /* teal: tombol utama mode gelap (putih 4,9:1) */
-  --apima-primary-hover: #138C98;
-  --apima-primary-pressed: #0F6E78;
-  --apima-primary-tint: rgba(20, 184, 196, 0.12);
-  --apima-primary-ring: #22B8C8;
+  --apima-primary: #15803D;            /* hijau gelap mode gelap (kontras putih 5.13:1) */
+  --apima-primary-hover: #166534;
+  --apima-primary-pressed: #14532D;
+  --apima-primary-tint: rgba(21, 128, 61, 0.16);
+  --apima-primary-ring: #22C55E;
   --apima-on-primary: #FFFFFF;
-  --apima-accent-text: #2CC5D2;
-  --apima-focus: #2CC5D2;
+  --apima-accent-text: #4ADE80;
+  --apima-focus: #4ADE80;
 
   --apima-success: #34D399;
   --apima-warning: #FBBF24;
@@ -132,9 +132,30 @@ body:not(:has(.screen)):not(:has(.admin-shell)) { background: var(--v5-canvas); 
 .btn-primary { background: var(--apima-primary); color: var(--apima-on-primary); border: 0; }
 .btn-primary:hover { background: var(--apima-primary-hover); color: var(--apima-on-primary); }
 .btn-secondary, .v5-btn-outline {
-  background: transparent; color: var(--apima-text); border: 1.5px solid var(--apima-line-strong);
+  background: #FFFFFF; color: #166534; border: 1.5px solid #166534;
 }
-:root[data-theme="dark"] .btn-secondary, :root[data-theme="dark"] .v5-btn-outline { border-color: #2A3A55; background: transparent; }
+.btn-secondary:hover, .v5-btn-outline:hover { background: #E8F5EC; color: #14532D; border-color: #14532D; }
+:root[data-theme="dark"] .btn-secondary, :root[data-theme="dark"] .v5-btn-outline {
+  border-color: #2A3A55; background: transparent; color: var(--apima-text);
+}
+:root[data-theme="dark"] .btn-secondary:hover, :root[data-theme="dark"] .v5-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.06); border-color: #4ADE80; color: var(--apima-text);
+}
+
+/* ---------- Badge status (bukan tombol, tanpa shadow, ikon + teks) ---------- */
+.apima-status-badge {
+  display: inline-flex; align-items: center; gap: 5px; width: fit-content; max-width: 100%;
+  padding: 4px 10px; border-radius: 9999px; border: 0; box-shadow: none;
+  font-size: 12px; line-height: 18px; font-weight: 700; cursor: default; user-select: none;
+  white-space: nowrap;
+}
+.apima-status-badge svg { width: 13px; height: 13px; flex-shrink: 0; }
+.apima-status-badge.is-success { background: #E8F5EC; color: #15803D; }
+.apima-status-badge.is-danger  { background: #FDECEC; color: #B91C1C; }
+.apima-status-badge.is-warning { background: #FEF3E2; color: #B45309; }
+:root[data-theme="dark"] .apima-status-badge.is-success { background: rgba(52, 211, 153, 0.14); color: #34D399; }
+:root[data-theme="dark"] .apima-status-badge.is-danger  { background: rgba(251, 113, 133, 0.14); color: #FB7185; }
+:root[data-theme="dark"] .apima-status-badge.is-warning { background: rgba(251, 191, 36, 0.14); color: #FBBF24; }
 .btn-danger { background: var(--apima-danger-solid); color: #FFFFFF; border: 0; }
 .btn-icon { border-radius: 14px; }
 .v5-icon-btn {
@@ -184,16 +205,33 @@ body:not(:has(.screen)):not(:has(.admin-shell)) { background: var(--v5-canvas); 
 .v5-help { font-size: 12px; color: var(--apima-text-secondary); }
 .v5-error { font-size: 13px; color: var(--apima-danger); }
 
-/* Pilihan berkartu (radio) */
+/* Pilihan berkartu (radio tunggal, indikator bulat di kiri, tanpa geser ukuran) */
 .v5-choice {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 0 14px;
-  border-radius: 12px; background: var(--apima-bg-raised); border: 1px solid var(--apima-line); cursor: pointer;
-  font-weight: 700; font-size: 14px; color: var(--apima-text);
+  position: relative;
+  display: flex; align-items: center; justify-content: flex-start; gap: 12px;
+  min-height: 48px; padding: 10px 14px; box-sizing: border-box;
+  border-radius: 12px; background: var(--apima-bg-card); border: 2px solid var(--apima-line-strong); cursor: pointer;
+  font-weight: 500; font-size: 14px; color: var(--apima-text); user-select: none;
 }
-.v5-choice input { position: absolute; opacity: 0; pointer-events: none; }
-.v5-choice .v5-choice-check { display: none; color: var(--apima-accent-text); }
-.v5-choice.selected, .v5-choice:has(input:checked) { border-color: var(--apima-primary-ring); background: var(--apima-primary-tint); }
-.v5-choice.selected .v5-choice-check, .v5-choice:has(input:checked) .v5-choice-check { display: inline-flex; }
+.v5-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.v5-radio-dot {
+  width: 20px; height: 20px; border-radius: 9999px; border: 2px solid var(--apima-line-strong);
+  background: var(--apima-bg-card); box-sizing: border-box; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.v5-radio-dot::after {
+  content: ""; width: 10px; height: 10px; border-radius: 9999px; background: transparent;
+}
+.v5-choice .v5-choice-check { display: none; }
+.v5-choice.selected, .v5-choice:has(input:checked) {
+  border-color: var(--apima-primary-ring); background: var(--apima-primary-tint); font-weight: 700;
+}
+.v5-choice.selected .v5-radio-dot, .v5-choice:has(input:checked) .v5-radio-dot {
+  border-color: var(--apima-primary-ring);
+}
+.v5-choice.selected .v5-radio-dot::after, .v5-choice:has(input:checked) .v5-radio-dot::after {
+  background: var(--apima-primary-ring);
+}
 .v5-choice:has(input:focus-visible) { outline: 2px solid var(--apima-focus); outline-offset: 2px; }
 
 /* Segmented (tab filter) */
@@ -291,3 +329,74 @@ body:not(:has(.screen)):not(:has(.admin-shell)) { background: var(--v5-canvas); 
 }
 /* Halaman admin dan masukan tidak memakai .screen: jarak di body */
 body.adm-body, body:not(:has(.screen)) { padding-top: var(--safe-top); }
+
+/* ---------- Keyboard & scroll: konten + tombol utama tetap bisa di-scroll saat keyboard muncul ---------- */
+.screen-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-height: 620px) {
+  .screen {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .screen > .screen-scroll {
+    flex: 1 0 auto;
+    overflow-y: visible;
+    padding-bottom: 24px;
+  }
+  .screen > .screen-footer {
+    flex-shrink: 0;
+  }
+}
+
+/* =====================================================================
+   Layout mobile: safe area, area konten scroll, bottom nav tetap (10 Des 2026)
+   Satu-satunya tempat ukuran nav, tonjolan tombol QR, dan inset aman.
+   Hanya layout: tidak mengubah ukuran font, gambar, atau tombol.
+   ===================================================================== */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --nav-h: 64px;            /* tinggi bottom nav tanpa inset bawah */
+  --qr-bump: 24px;          /* tonjolan tombol QR/Scan di atas nav */
+  --content-end-gap: 16px;  /* jarak napas elemen terakhir di atas tombol QR */
+  --nav-clearance: calc(var(--nav-h) + var(--qr-bump) + var(--safe-bottom));
+}
+
+/* Kerangka: kolom flex setinggi layar; header diam, hanya .screen-scroll yang scroll */
+.screen { display: flex; flex-direction: column; min-height: 0; }
+.screen > .screen-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
+
+/* Bottom nav: keluar dari alur, menempel di bawah, ikut menghitung home indicator */
+.v5-nav {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 30;
+  height: calc(var(--nav-h) + var(--safe-bottom)); box-sizing: border-box;
+}
+.v5-nav-fab { margin-top: calc(-1 * var(--qr-bump)); }
+@media (max-width: 430px) {
+  .v5-nav { position: fixed; }
+}
+
+/* Ruang bawah konten = nav + tonjolan QR + inset bawah, supaya elemen terakhir bisa di-scroll sampai terlihat penuh */
+.screen:has(> .v5-nav) > .screen-scroll {
+  padding-bottom: calc(var(--nav-clearance) + var(--content-end-gap));
+  scroll-padding-bottom: calc(var(--nav-clearance) + var(--content-end-gap));
+}
+/* Layar tanpa bottom nav (login, aktivasi, penjaga): footer/konten berhenti di atas home indicator */
+.screen:not(:has(> .v5-nav)) { padding-bottom: var(--safe-bottom); }
+
+/* Layar pendek (keyboard terbuka): seluruh layar scroll, ruang nav tetap dijaga */
+@media (max-height: 620px) {
+  .screen:has(> .v5-nav) > .screen-scroll { padding-bottom: calc(var(--nav-clearance) + var(--content-end-gap)); }
+}
+
+/* Elemen melayang yang diposisikan relatif terhadap nav */
+.screen:has(> .v5-nav) .toast { bottom: calc(var(--nav-clearance) + 12px); }
+
+/* Admin & halaman tanpa .screen: konten terakhir di atas home indicator; laci tidak masuk notch */
+body.adm-body, body:not(:has(.screen)) { padding-bottom: var(--safe-bottom); }
+@media (max-width: 1023.98px) {
+  .adm-side { top: calc(12px + var(--safe-top)); bottom: calc(12px + var(--safe-bottom)); }
+}

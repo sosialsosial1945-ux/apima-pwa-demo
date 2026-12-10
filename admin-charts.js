@@ -112,26 +112,26 @@
   }
 
   /* ---------- Data bersama (transaksi & satgas) ---------- */
-  var SATGAS_NAMES = { 'S-01': 'Ahmad Fauzi', 'S-02': 'Dedi Kurniawan' };
+  var SATGAS_NAMES = { 'S-01': 'Muhammad Abdurrahman Syahputra', 'S-02': 'Dewi Kartika Sari Ningrum' };
 
   /* Transaksi contoh malam ini. Identitas mengikuti data uji bersama (apima-store.js). */
   var BASE_TX_TODAY = [
-    { ref: 'QRIS-1411-0839', time: '22:54 WIB', date: '14 Nov 2026', id: '0014', init: 'SR', name: 'H. Slamet Raharjo', blok: 'Blok A-02', nights: '30 malam', amountNum: 90000, status: 'lunas' },
-    { ref: 'QRIS-1411-0831', time: '22:15 WIB', date: '14 Nov 2026', id: '0311', init: 'DL', name: 'Dewi Lestari', blok: 'Blok B-08', nights: '1 malam', amountNum: 3000, status: 'lunas' },
-    { ref: 'QRIS-1411-0827', time: '21:48 WIB', date: '14 Nov 2026', id: '0310', init: 'YM', name: 'Yusuf Maulana', blok: 'Blok A-18', nights: '7 malam', amountNum: 21000, status: 'menunggu' },
-    { ref: 'QRIS-1411-0820', time: '21:32 WIB', date: '14 Nov 2026', id: '0089', init: 'HR', name: 'Hj. Rohimah', blok: 'Blok B-05', nights: '14 malam', amountNum: 42000, status: 'lunas' },
-    { ref: 'QRIS-1411-0814', time: '21:19 WIB', date: '14 Nov 2026', id: '0241', init: 'DP', name: 'Darmawan Putra', blok: 'Blok C-09', nights: '7 malam', amountNum: 21000, status: 'lunas' },
-    { ref: 'QRIS-1411-0809', time: '21:05 WIB', date: '14 Nov 2026', id: '0518', init: 'WY', name: 'Wahyudi', blok: 'Blok D-07', nights: '1 malam', amountNum: 3000, status: 'gagal', label: 'Kedaluwarsa' },
-    { ref: 'QRIS-1411-0802', time: '20:51 WIB', date: '14 Nov 2026', id: '0412', init: 'KT', name: 'Kartini', blok: 'Blok F-02', nights: '1 malam', amountNum: 3000, status: 'lunas' },
-    { ref: 'QRIS-1411-0796', time: '20:36 WIB', date: '14 Nov 2026', id: '0445', init: 'EP', name: 'Eko Prasetyo', blok: 'Blok F-12', nights: '1 malam', amountNum: 3000, status: 'menunggu' },
-    { ref: 'QRIS-1411-0788', time: '20:14 WIB', date: '14 Nov 2026', id: '0187', init: 'NL', name: 'Ningsih Lestari', blok: 'Blok B-12', nights: '14 malam', amountNum: 42000, status: 'lunas' }
+    { ref: 'QRIS-1411-0839', time: '22:54 WIB', date: '14 Nov 2026', id: '0014', init: 'SR', name: 'H. Slamet Raharjo Kusumo', blok: 'Blok A-02', nights: '30 malam', amountNum: 90000, status: 'lunas' },
+    { ref: 'QRIS-1411-0831', time: '22:15 WIB', date: '14 Nov 2026', id: '0311', init: 'DK', name: 'Dewi Kartika Sari Ningrum', blok: 'Blok B-08', nights: '1 malam', amountNum: 3000, status: 'lunas' },
+    { ref: 'QRIS-1411-0827', time: '21:48 WIB', date: '14 Nov 2026', id: '0310', init: 'YM', name: 'Yusuf Maulana Ramadhan', blok: 'Blok A-18', nights: '7 malam', amountNum: 21000, status: 'menunggu' },
+    { ref: 'QRIS-1411-0820', time: '21:32 WIB', date: '14 Nov 2026', id: '0089', init: 'HR', name: 'Hj. Rohimah Kusumawardhani', blok: 'Blok B-05', nights: '14 malam', amountNum: 42000, status: 'lunas' },
+    { ref: 'QRIS-1411-0814', time: '21:19 WIB', date: '14 Nov 2026', id: '0241', init: 'DP', name: 'Darmawan Putra Pratama', blok: 'Blok C-09', nights: '7 malam', amountNum: 21000, status: 'lunas' },
+    { ref: 'QRIS-1411-0809', time: '21:05 WIB', date: '14 Nov 2026', id: '0518', init: 'WY', name: 'Wahyudi Santoso Nugroho', blok: 'Blok D-07', nights: '1 malam', amountNum: 3000, status: 'gagal', label: 'Kedaluwarsa' },
+    { ref: 'QRIS-1411-0802', time: '20:51 WIB', date: '14 Nov 2026', id: '0412', init: 'KT', name: 'Kartini Wulandari Putri', blok: 'Blok F-02', nights: '1 malam', amountNum: 3000, status: 'lunas' },
+    { ref: 'QRIS-1411-0796', time: '20:36 WIB', date: '14 Nov 2026', id: '0445', init: 'EP', name: 'Eko Prasetyo Wibowo', blok: 'Blok F-12', nights: '1 malam', amountNum: 3000, status: 'menunggu' },
+    { ref: 'QRIS-1411-0788', time: '20:14 WIB', date: '14 Nov 2026', id: '0187', init: 'NL', name: 'Ningsih Lestari Handayani', blok: 'Blok B-12', nights: '14 malam', amountNum: 42000, status: 'lunas' }
   ];
-  /* Riwayat bayar Budi Santoso (preset "Akun lama"): Rp21.000 Sel 10 Nov, Rp3.000 tanggal 6, 7, 8 Nov */
+  /* Riwayat bayar anggota 0123 (preset "Akun lama"): Rp21.000 Sel 10 Nov, Rp3.000 tanggal 6, 7, 8 Nov */
   var BUDI_HISTORY_TX = [
-    { ref: 'QRIS-1011-0412', time: '20:45 WIB', date: '10 Nov 2026', id: '0123', init: 'BS', name: 'Budi Santoso', blok: 'Blok C-14', nights: '7 malam', amountNum: 21000, status: 'lunas' },
-    { ref: 'QRIS-0811-0318', time: '21:10 WIB', date: '8 Nov 2026', id: '0123', init: 'BS', name: 'Budi Santoso', blok: 'Blok C-14', nights: '1 malam', amountNum: 3000, status: 'lunas' },
-    { ref: 'QRIS-0711-0294', time: '20:52 WIB', date: '7 Nov 2026', id: '0123', init: 'BS', name: 'Budi Santoso', blok: 'Blok C-14', nights: '1 malam', amountNum: 3000, status: 'lunas' },
-    { ref: 'QRIS-0611-0211', time: '21:05 WIB', date: '6 Nov 2026', id: '0123', init: 'BS', name: 'Budi Santoso', blok: 'Blok C-14', nights: '1 malam', amountNum: 3000, status: 'lunas' }
+    { ref: 'QRIS-1011-0412', time: '20:45 WIB', date: '10 Nov 2026', id: '0123', init: 'MA', name: 'Muhammad Abdurrahman Syahputra', blok: 'Blok C-14', nights: '7 malam', amountNum: 21000, status: 'lunas' },
+    { ref: 'QRIS-0811-0318', time: '21:10 WIB', date: '8 Nov 2026', id: '0123', init: 'MA', name: 'Muhammad Abdurrahman Syahputra', blok: 'Blok C-14', nights: '1 malam', amountNum: 3000, status: 'lunas' },
+    { ref: 'QRIS-0711-0294', time: '20:52 WIB', date: '7 Nov 2026', id: '0123', init: 'MA', name: 'Muhammad Abdurrahman Syahputra', blok: 'Blok C-14', nights: '1 malam', amountNum: 3000, status: 'lunas' },
+    { ref: 'QRIS-0611-0211', time: '21:05 WIB', date: '6 Nov 2026', id: '0123', init: 'MA', name: 'Muhammad Abdurrahman Syahputra', blok: 'Blok C-14', nights: '1 malam', amountNum: 3000, status: 'lunas' }
   ];
   var STATUS_LABEL = { lunas: 'Lunas', menunggu: 'Menunggu', gagal: 'Gagal' };
 
@@ -164,6 +164,11 @@
   function openFindings() {
     var st = state();
     return (st && Array.isArray(st.findings) ? st.findings : []).filter(function (f) { return !f.reviewed; });
+  }
+  function allFindings() {
+    var st = state();
+    var list = st && Array.isArray(st.findings) ? st.findings.slice() : [];
+    return list.sort(function (a, b) { return (a.reviewed ? 1 : 0) - (b.reviewed ? 1 : 0); });
   }
   function parseAnggota(str) {
     var m = String(str || '').match(/^(.*?)\s*\((\d{4})\)\s*$/);
@@ -823,7 +828,7 @@
     mountShell: mountShell, hydrateIcons: hydrateIcons, openTx: openTx, bindPills: bindPills, setPill: setPill, onReady: onReady, onStore: onStore, queryParam: queryParam,
     state: state, dateFull: dateFull, dateOnly: dateOnly,
     getAllTx: getAllTx, liveDelta: liveDelta, liveCount: liveCount,
-    openFindings: openFindings, parseAnggota: parseAnggota, findingDesc: findingDesc, satgasName: satgasName,
+    openFindings: openFindings, allFindings: allFindings, parseAnggota: parseAnggota, findingDesc: findingDesc, satgasName: satgasName,
     charts: { area: areaChart, gauge: gauge, ring: ring, pillBars: pillBars, hourBars: hourBars }
   };
 })();

@@ -29,20 +29,20 @@
   --a-text-3: #56657A;
   --a-line: #E5EAF1;
 
-  --a-blue: #006AE6;
-  --a-blue-hover: #0059C2;
+  --a-blue: #166534;
+  --a-blue-hover: #14532D;
   --a-on-blue: #FFFFFF;
-  --a-blue-tint: #E7F0FD;
-  --a-blue-glow: 0 6px 16px rgba(0, 106, 230, 0.28);
-  --a-link: #0A6A8A;
-  --a-focus: #006AE6;
+  --a-blue-tint: #E8F5EC;
+  --a-blue-glow: 0 6px 16px rgba(22, 101, 52, 0.24);
+  --a-link: #166534;
+  --a-focus: #166534;
 
-  --a-success: #047857;
+  --a-success: #15803D;
   --a-warning: #B45309;
-  --a-danger: #BE123C;
-  --a-success-tint: #E7F7F0;
-  --a-warning-tint: #FDF3E3;
-  --a-danger-tint: #FDECEF;
+  --a-danger: #B91C1C;
+  --a-success-tint: #E8F5EC;
+  --a-warning-tint: #FEF3E2;
+  --a-danger-tint: #FDECEC;
 
   --a-chip: #EEF2F7;
   --a-chip-border: #DCE3EC;
